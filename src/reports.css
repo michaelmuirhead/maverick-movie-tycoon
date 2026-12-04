@@ -1,0 +1,377 @@
+.studio-report {
+  --report-line: #314259;
+  --report-card: #172238;
+  --report-muted: #a9b7cc;
+  --report-bright: #f1f4fc;
+  --report-accent: #b7a5ff;
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  color: var(--report-bright);
+  font-size: 14px;
+}
+.studio-report button,
+.studio-report select {
+  font: inherit;
+}
+.studio-report button:focus-visible,
+.studio-report select:focus-visible {
+  outline: 2px solid #c9baff;
+  outline-offset: 3px;
+}
+.studio-report .report-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  border-bottom: 1px solid var(--report-line);
+}
+.studio-report .report-tabs button {
+  min-height: 44px;
+  padding: 6px 17px;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--report-muted);
+  cursor: pointer;
+}
+.studio-report .report-tabs button[aria-pressed='true'] {
+  border-color: #a68bff;
+  color: #d0bdff;
+  font-weight: 700;
+}
+.studio-report .report-figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.studio-report .report-figure,
+.studio-report .report-card {
+  border: 1px solid var(--report-line);
+  border-radius: 12px;
+  background: var(--report-card);
+  min-width: 0;
+}
+.studio-report .report-figure {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 16px 14px;
+}
+.studio-report .report-figure span,
+.studio-report .report-caption,
+.studio-report .report-card p,
+.studio-report .report-money-line dt,
+.studio-report small,
+.studio-report .report-filters label {
+  color: var(--report-muted);
+}
+.studio-report .report-figure span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  line-height: 1.25;
+  font-size: 12px;
+}
+.studio-report .report-figure span svg {
+  color: #a9a4ed;
+  flex-shrink: 0;
+}
+.studio-report .report-figure strong {
+  font-size: clamp(20px, 4vw, 28px);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+.studio-report .report-figure.mint strong,
+.studio-report .in {
+  color: #7de0b4;
+}
+.studio-report .report-two-up {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(235px, 100%), 1fr));
+}
+.studio-report .report-card {
+  padding: 16px;
+}
+.studio-report .report-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--report-bright);
+}
+.studio-report .report-card h3 svg {
+  width: 17px;
+  height: 17px;
+  color: #ac99ff;
+}
+.studio-report .report-caption {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+}
+.studio-report .report-card p {
+  line-height: 1.5;
+  margin: 10px 0 0;
+}
+.studio-report dl {
+  margin: 13px 0 0;
+}
+.studio-report .report-money-line,
+.studio-report .report-commitments li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 8px 0;
+  font-size: 13px;
+}
+.studio-report .report-money-line dd {
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+  white-space: nowrap;
+}
+.studio-report .report-money-line.report-total {
+  margin-top: 3px;
+  border-top: 1px solid var(--report-line);
+  font-weight: 700;
+}
+.studio-report .report-total dt {
+  color: var(--report-bright);
+}
+.studio-report ul {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+}
+.studio-report .report-commitments li {
+  border-bottom: 1px solid var(--report-line);
+}
+.studio-report .report-commitments li:last-child {
+  border: 0;
+}
+.studio-report .report-commitments button,
+.studio-report .report-inline,
+.studio-report .report-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  min-height: 44px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--report-accent);
+  text-align: left;
+  cursor: pointer;
+}
+.studio-report .report-link {
+  font-weight: 650;
+}
+.studio-report .report-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px;
+  margin: 14px 0;
+}
+.studio-report .report-filters label {
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+  flex: 1 1 102px;
+  min-width: 0;
+}
+.studio-report .report-filters select {
+  width: 100%;
+  min-height: 44px;
+  background: #111a2b;
+  color: var(--report-bright);
+  border: 1px solid #465672;
+  border-radius: 7px;
+  padding: 6px 10px;
+  font-size: 13px;
+  color-scheme: dark;
+}
+.studio-report .report-ledger,
+.studio-report .report-events {
+  margin-top: 6px;
+}
+.studio-report .report-ledger li,
+.studio-report .report-events li {
+  display: flex;
+  align-items: start;
+  gap: 12px;
+  border-top: 1px solid var(--report-line);
+  padding: 13px 0;
+}
+.studio-report .report-ledger li:last-child,
+.studio-report .report-events li:last-child {
+  padding-bottom: 0;
+}
+.studio-report .report-ledger i {
+  flex: 0 0 28px;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 7px;
+  color: #dac5ba;
+  background: #3a2c30;
+}
+.studio-report .report-ledger i.in {
+  color: #91eac1;
+  background: #1e3c39;
+}
+.studio-report .report-ledger i svg {
+  width: 15px;
+  height: 15px;
+}
+.studio-report .report-ledger-title {
+  flex: 1;
+  min-width: 0;
+}
+.studio-report .report-ledger-title strong,
+.studio-report .report-event-copy strong {
+  font-size: 14px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.studio-report small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.4;
+  margin-top: 4px;
+}
+.studio-report .report-amount {
+  flex: 0 1 auto;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.studio-report .report-amount strong {
+  font-size: 14px;
+}
+.studio-report .report-amount small {
+  max-width: 135px;
+}
+.studio-report .report-button,
+.studio-report .report-secondary {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 15px;
+  border-radius: 8px;
+  border: 1px solid #806bd6;
+  background: #6344bd;
+  color: white;
+  cursor: pointer;
+}
+.studio-report .report-secondary {
+  background: #253149;
+  border-color: #495874;
+}
+.studio-report .report-card > .report-button {
+  margin-top: 14px;
+}
+.studio-report .report-confirm {
+  background: #252344;
+  border: 1px solid #665699;
+  border-radius: 8px;
+  margin-top: 13px;
+  padding: 13px;
+}
+.studio-report .report-confirm > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.studio-report .report-feedback {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #85e0b7;
+  margin: 0;
+}
+.studio-report .report-empty {
+  border-top: 1px solid var(--report-line);
+  padding: 16px 0 2px;
+  color: var(--report-muted);
+}
+.studio-report .report-calendar-heading {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+}
+.studio-report .report-calendar-heading > svg {
+  color: #b59dff;
+}
+.studio-report .report-calendar-heading .report-caption {
+  margin: 0 0 3px;
+}
+.studio-report .report-event-date {
+  min-width: 70px;
+  text-align: left;
+  padding-top: 1px;
+}
+.studio-report .report-event-date span {
+  display: block;
+  color: var(--report-muted);
+  font-size: 11px;
+}
+.studio-report .report-event-date b {
+  display: block;
+  margin-top: 3px;
+  font-size: 16px;
+}
+.studio-report .report-event-copy {
+  display: grid;
+  min-width: 0;
+  border-left: 2px solid #65599b;
+  padding-left: 12px;
+}
+.studio-report .report-event-kind {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: #bba8ef;
+  margin-bottom: 4px;
+}
+.studio-report .report-event-copy .report-inline {
+  font-weight: 650;
+  min-height: 44px;
+  margin: -6px 0;
+  line-height: 1.2;
+}
+@media (max-width: 520px) {
+  .studio-report .report-figure {
+    padding: 12px 9px;
+  }
+  .studio-report .report-figures {
+    gap: 6px;
+  }
+  .studio-report .report-figure span {
+    font-size: 11px;
+    align-items: flex-start;
+  }
+  .studio-report .report-figure span svg {
+    display: none;
+  }
+  .studio-report .report-card {
+    padding: 12px;
+  }
+  .studio-report .report-ledger li {
+    gap: 7px;
+  }
+  .studio-report .report-ledger li > i {
+    display: none;
+  }
+  .studio-report .report-amount strong {
+    font-size: 12px;
+  }
+}
