@@ -32,14 +32,20 @@ npm run dev
 ```sh
 npm test
 npm run build
-npm run preview
+npm run preview -- --port 5173
 ```
 
 The build produces a static site in `dist/`. Relative asset paths and hash navigation support deployment beneath a repository URL. React, TypeScript and Vite provide the interface. The simulation in `src/sim/` runs locally and uses integer cents and seeded outcomes.
 
+### Browser regression tests
+
+With the production preview running on port 5173, run `npm run test:browser` in another terminal. The browser tests play a complete seeded career, check the release ledger, exercise the save slots, reject malformed imports and test concurrent tabs. Set `BASE_URL` to check another preview or the public site. On Windows the default runner finds Chrome or Edge. You can also set `CHROME_PATH` or install Chromium with `npx playwright-core install chromium`.
+
+CI runs the same checks in WebKit using an iPad landscape profile. To do so locally, install WebKit with `npx playwright-core install webkit` and set `BROWSER_ENGINE=webkit`.
+
 ## GitHub Pages
 
-Select **Settings → Pages → Build and deployment → GitHub Actions** in the repository. Push to `main` to run the build and deployment workflow. Pull requests run the unit tests and production build. Only the default-branch release job receives Pages write permissions.
+Select **Settings → Pages → Build and deployment → GitHub Actions** in the repository. Push to `main` to run the build and deployment workflow. Pull requests run the simulation tests, production build and browser regressions. Only the default-branch release job receives Pages write permissions.
 
 ## Included in v0.1
 

@@ -18,6 +18,16 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - name: Install WebKit for tablet browser tests
+        run: npx --no-install playwright-core install --with-deps webkit
+      - name: Play a career and verify saves in tablet WebKit
+        env:
+          BROWSER_ENGINE: webkit
+          BASE_URL: http://127.0.0.1:5173/
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 5173 --strictPort &
+          curl --fail --retry 10 --retry-connrefused --retry-delay 1 "$BASE_URL" -o /dev/null
+          npm run test:browser
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
