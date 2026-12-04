@@ -438,7 +438,7 @@ const eventIcons: Record<EventKind, LucideIcon> = {
   Awards: Trophy,
 }
 
-function calendarEvents(s: GameState, horizon: number): CalendarEvent[] {
+export function calendarEvents(s: GameState, horizon: number): CalendarEvent[] {
   const end = s.weekIndex + horizon
   const items: CalendarEvent[] = []
   const add = (item: CalendarEvent) => {

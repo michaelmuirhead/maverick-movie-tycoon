@@ -20,6 +20,7 @@ import {
 import type { LucideIcon } from 'lucide-react'
 import { availableCash, calendar, projectProgress, scripts, type GameState } from './sim'
 import { assets, colorByGenre, FilmPoster, LinkButton, money } from './ui'
+import { calendarEvents } from './Reports'
 
 export type ModalPage = 'finance' | 'calendar' | 'inbox' | 'settings' | 'guide' | 'profile'
 type Props = { state: GameState; navigate: (path: string) => void; show: (panel: ModalPage) => void }
@@ -59,7 +60,9 @@ export default function Studio({ state, navigate, show }: Props) {
   const ranked = (Object.keys(state.demand) as (keyof GameState['demand'])[]).sort(
     (a, b) => state.demand[b] - state.demand[a],
   )
-  const next = state.rivals.filter((r) => r.week > state.weekIndex).slice(0, 3)
+  const next = calendarEvents(state, 52)
+    .filter((entry) => entry.kind === 'Studio releases' || entry.kind === 'Rival releases')
+    .slice(0, 3)
   return (
     <div className="studio-screen">
       <div className="page-heading">
@@ -242,9 +245,7 @@ export default function Studio({ state, navigate, show }: Props) {
               </span>
               <span>
                 <b>{r.title}</b>
-                <small>
-                  {r.studio} · {r.genre}
-                </small>
+                <small>{r.kind === 'Studio releases' ? state.studioName + ' · Theatrical opening' : r.detail}</small>
               </span>
               <ChevronRight size={16} />
             </button>
