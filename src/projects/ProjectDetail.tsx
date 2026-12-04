@@ -111,7 +111,7 @@ export default function ProjectDetail({
       {tab === 'Overview' && (
         <div className="project-tab-area">
           <NextStep {...operations} />
-          {released && <BoxOffice project={p} />}
+          {released && <BoxOffice state={state} project={p} />}
           <div className="project-columns">
             <div className="project-stack">
               <Panel

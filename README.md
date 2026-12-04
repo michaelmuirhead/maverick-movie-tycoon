@@ -10,7 +10,7 @@ Maverick Movie Tycoon is a single-player, turn-based film studio game for tablet
 2. Use the project’s **Casting** tab to sign a writer, director and lead. Check their fees against your production budget. Authorize development and advance the simulation one week at a time.
 3. Reserve the rental soundstage and greenlight the production when the script is complete. The production timeline follows pre-production, filming and post-production.
 4. Fund a marketing campaign and schedule a theatrical opening. The Market screen shows genre demand and rival release dates.
-5. Review opening weekend, weekly box office, reviews, studio receipts and project contribution. Exhibitors and distributors take their shares before studio receipts settle two weeks later.
+5. Follow your film in the box-office tracker at the top of every screen. It updates each week with production cost, marketing spend, worldwide gross, the studio’s share and net profit or loss. Select a title to switch between simultaneous releases. Exhibitors and distributors take their shares before studio receipts settle two weeks later.
 
 Cash and future commitments are separate. Select **Studio funds** or use the project's Finance controls to inspect the ledger, review credit terms and resolve overdue payments. **Career guide** is accessible from the navigation.
 

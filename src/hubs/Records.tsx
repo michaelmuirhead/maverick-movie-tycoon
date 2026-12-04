@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { BookOpen, ChevronRight, Clapperboard, Crown, Medal, Search, Ticket, TrendingUp } from 'lucide-react'
-import { calendar, projectRecords, type Project } from '../sim'
+import { calendar, projectProfit, projectRecords, type Project } from '../sim'
 import { artForFilm, assets, money } from '../ui'
 import { Empty, Metric, Panel, Tabs, weekLabel, type HubProps } from './shared'
 
@@ -12,7 +12,7 @@ const measures: { value: Measure; title: string }[] = [
   { value: 'roi', title: 'Return on investment' },
 ]
 const metricText = (p: Project, measure: Measure) => {
-  const profit = p.receipts + p.library - p.spent
+  const profit = projectProfit(p)
   if (measure === 'roi')
     return ((profit / Math.max(1, p.spent)) * 100).toLocaleString('en-US', { maximumFractionDigits: 1 }) + '%'
   return money(measure === 'profit' ? profit : p[measure])

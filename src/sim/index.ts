@@ -11,6 +11,8 @@ export {
   forecast,
   studioReceipts,
   projectRecords,
+  projectProfit,
+  incurredFilmCosts,
   developmentCost,
   productionCost,
   competition,

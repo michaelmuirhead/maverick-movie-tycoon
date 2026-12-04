@@ -8,6 +8,7 @@ try {
   const button = (name) => page.getByRole('button', { name, exact: true })
   const confirm = () => page.locator('dialog[open] .primary').click()
   const home = () => page.getByRole('link', { name: 'Studio', exact: true }).click()
+  const tracker = page.getByRole('region', { name: 'Box office tracker' })
   const banner = page
     .getByRole('region', { name: 'Studio headquarters' })
     .getByRole('region', { name: 'Active productions' })
@@ -25,6 +26,7 @@ try {
   await button('Start career').click()
   await page.getByRole('heading', { name: 'Screen Test Pictures', exact: true }).waitFor()
   await banner.getByText('No films in production yet').waitFor()
+  assert.equal(await tracker.count(), 0)
   await button('Develop Harbor Point').click()
   await button('Continue').click()
   await button('Continue').click()
@@ -73,6 +75,8 @@ try {
   await page.getByRole('button', { name: /Harbor Point Screen Test Pictures · Theatrical opening/ }).waitFor()
   await harbor.getByRole('button', { name: 'Advance 1 week' }).click()
   await harbor.waitFor({ state: 'detached' })
+  await tracker.getByRole('heading', { name: 'Harbor Point' }).waitFor()
+  await tracker.getByText('Studio receipts', { exact: true }).waitFor()
   await page.getByRole('link', { name: 'Records', exact: true }).click()
   await page
     .getByRole('button', { name: /Harbor Point/ })
@@ -82,7 +86,9 @@ try {
   await page.locator('footer').getByText('Saved locally').waitFor()
   await page.reload()
   await page.getByText('Opening weekend', { exact: true }).waitFor()
+  await tracker.getByText('Worldwide gross', { exact: true }).waitFor()
   await advance(16)
+  await tracker.waitFor({ state: 'detached' })
   for (const name of ['Market', 'Talent', 'Facilities', 'Awards', 'Records']) {
     await page.getByRole('link', { name, exact: true }).click()
     await page.getByRole('main').getByRole('heading', { level: 1 }).waitFor()

@@ -139,12 +139,23 @@ export function studioReceipts(domestic: number, international: number) {
   const rentals = Math.round(domestic * 0.5 + international * 0.4)
   return rentals - Math.round(rentals * 0.1)
 }
+export const projectProfit = (p: Project) => p.receipts + p.library - p.spent
+
+export function incurredFilmCosts(state: GameState, project: Project) {
+  const marketing = state.journal.reduce(
+    (total, row) =>
+      row.projectId === project.id && row.category === 'Marketing' ? total - row.amount : total,
+    0,
+  )
+  // The production ledger includes development, talent, stage rental and contract termination.
+  return { production: project.spent - marketing, marketing }
+}
 export function projectRecords(
   s: GameState,
   metric: 'gross' | 'opening' | 'profit' | 'roi' = 'gross',
 ): Project[] {
   const score = (p: Project) => {
-    const profit = p.receipts + p.library - p.spent
+    const profit = projectProfit(p)
     if (metric === 'roi') return profit / Math.max(1, p.spent)
     if (metric === 'profit') return profit
     return p[metric]

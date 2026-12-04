@@ -24,7 +24,9 @@ import {
   competition,
   developmentCost,
   forecast,
+  incurredFilmCosts,
   productionCost,
+  projectProfit,
   projectProgress,
   stageCost,
   talentAvailable,
@@ -716,7 +718,9 @@ export function Estimate({ state, project: p }: Pick<OperationsProps, 'state' | 
   )
 }
 
-export function BoxOffice({ project: p }: { project: Project }) {
+export function BoxOffice({ state, project: p }: Pick<OperationsProps, 'state' | 'project'>) {
+  const costs = incurredFilmCosts(state, p)
+  const net = projectProfit(p)
   return (
     <Panel title="Theatrical report" icon={<Film />}>
       <div className="project-stack">
@@ -724,6 +728,9 @@ export function BoxOffice({ project: p }: { project: Project }) {
           <Metric label="Opening weekend">{amount(p.opening)}</Metric>
           <Metric label="Worldwide gross">{amount(p.gross)}</Metric>
           <Metric label="Theatrical receipts">{amount(p.receipts)}</Metric>
+          <Metric label="Production cost">{amount(costs.production)}</Metric>
+          <Metric label="Marketing cost">{amount(costs.marketing)}</Metric>
+          <Metric label={net < 0 ? 'Net loss' : net > 0 ? 'Net profit' : 'Break-even'}>{amount(net)}</Metric>
           <Metric label="Critics">{p.critic ?? '—'}/100</Metric>
           <Metric label="Audience">{p.audience ?? '—'}/100</Metric>
           <Metric label="Weeks in theaters">{p.boxOffice.length}</Metric>
@@ -816,7 +823,7 @@ export function Finance({ state, project: p, openFinance, confirm }: OperationsP
               </div>
               <div>
                 <dt>Net contribution to date</dt>
-                <dd>{amount(p.receipts + p.library - p.spent)}</dd>
+                <dd>{amount(projectProfit(p))}</dd>
               </div>
             </dl>
             {(isEarly(p) || p.phase === 'Shelved') && (

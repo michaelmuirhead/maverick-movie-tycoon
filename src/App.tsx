@@ -32,6 +32,7 @@ import Projects from './projects/Projects'
 import { calendar, distress, type GameState } from './sim'
 import { Dialog, money } from './ui'
 import { useCareer } from './useCareer'
+import BoxOfficeTracker from './BoxOfficeTracker'
 
 const pages = [
   { key: 'studio', name: 'Studio', title: 'Studio overview', icon: House },
@@ -324,6 +325,7 @@ export default function App() {
             </button>
           </div>
         </header>
+        <BoxOfficeTracker key={career.slot} state={state} />
         <main id="main-content" tabIndex={-1} className="content">
           {career.saveError && (
             <button className="alert-banner" onClick={() => show('settings')}>
