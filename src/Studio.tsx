@@ -6,7 +6,6 @@ import {
   ChevronRight,
   Clapperboard,
   Coins,
-  Film,
   FolderOpen,
   Gem,
   Layers3,
@@ -18,12 +17,28 @@ import {
   Wallet,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { availableCash, calendar, projectProgress, scripts, type GameState } from './sim'
-import { assets, colorByGenre, FilmPoster, LinkButton, money } from './ui'
+import { useState } from 'react'
+import {
+  availableCash,
+  calendar,
+  projectProgress,
+  scripts,
+  type Command,
+  type GameState,
+  type Project,
+} from './sim'
+import { artForFilm, assets, colorByGenre, FilmPoster, LinkButton, money } from './ui'
 import { calendarEvents } from './Reports'
+import { projectNextStep, type Confirmation } from './projects/ProjectOperations'
+import ProjectConfirmation from './projects/ProjectConfirmation'
 
 export type ModalPage = 'finance' | 'calendar' | 'inbox' | 'settings' | 'guide' | 'profile'
-type Props = { state: GameState; navigate: (path: string) => void; show: (panel: ModalPage) => void }
+type Props = {
+  state: GameState
+  act: (command: Command) => boolean
+  navigate: (path: string) => void
+  show: (panel: ModalPage) => void
+}
 
 function Metric({
   name,
@@ -54,7 +69,68 @@ function Metric({
   )
 }
 
-export default function Studio({ state, navigate, show }: Props) {
+function BannerProductions({ state, act, navigate, show, active }: Props & { active: Project[] }) {
+  const [confirmation, setConfirmation] = useState<Confirmation | null>(null)
+  return (
+    <section className="banner-productions" aria-labelledby="active-productions-heading">
+      <header>
+        <h3 id="active-productions-heading">
+          <Clapperboard size={17} />
+          Active productions
+        </h3>
+        {active.length > 0 && <span className="production-count">{active.length}</span>}
+        {active.length === 0 && <span className="productions-empty">No films in production yet</span>}
+      </header>
+      {active.length > 0 && (
+        <ul className="banner-films" role="list">
+          {active.map((project) => {
+            const path = '/projects/' + project.id
+            const progress = projectProgress(project)
+            const next = projectNextStep({
+              state,
+              project,
+              act,
+              navigate,
+              select: (tab) => navigate(path + '/' + tab.toLowerCase()),
+              openFinance: () => show('finance'),
+              confirm: (c) => setConfirmation({ ...c, title: c.title + ' · ' + project.title }),
+            })
+            return (
+              <li key={project.id} className="banner-film">
+                <button className="banner-film-link" onClick={() => navigate(path)}>
+                  <img src={assets(artForFilm(project) + '.jpg')} alt="" width="35" height="46" />
+                  <span>
+                    <b>{project.title}</b>
+                    <small>
+                      {project.phase} · {progress}% complete
+                    </small>
+                  </span>
+                </button>
+                <div className="banner-next">
+                  <span>Next action</span>
+                  <button onClick={next.run} title={next.help}>
+                    {next.action}
+                    <ArrowRight size={14} />
+                  </button>
+                </div>
+              </li>
+            )
+          })}
+        </ul>
+      )}
+      {confirmation && (
+        <ProjectConfirmation
+          state={state}
+          act={act}
+          confirmation={confirmation}
+          close={() => setConfirmation(null)}
+        />
+      )}
+    </section>
+  )
+}
+
+export default function Studio({ state, act, navigate, show }: Props) {
   const available = scripts.filter((s) => !state.projects.some((p) => p.scriptId === s.id))
   const active = state.projects.filter((p) => !['Released', 'Catalog', 'Shelved'].includes(p.phase))
   const ranked = (Object.keys(state.demand) as (keyof GameState['demand'])[]).sort(
@@ -72,31 +148,30 @@ export default function Studio({ state, navigate, show }: Props) {
           {state.difficulty} career
         </span>
       </div>
-      <section
-        className="studio-hero"
-        style={{ backgroundImage: 'url("' + assets('hero.jpg') + '")' }}
-        aria-label="Studio headquarters"
-      >
-        <div className="hero-content">
-          <div className="hero-overline">
-            <span className="on-set" />
-            <span>Studio headquarters</span>
-          </div>
-          <h2>{state.studioName}</h2>
-          <div className="hero-place">
-            <MapPin size={14} /> Los Angeles, California <b>·</b> Est. 2025
-          </div>
-          <div className="hero-actions">
-            <button className="hero-new" onClick={() => navigate('/projects/new')}>
-              <Plus size={16} />
-              New project
-            </button>
-            <button className="hero-slate" onClick={() => navigate('/projects')}>
-              View slate
-              <ArrowRight size={15} />
-            </button>
+      <section className="studio-hero" aria-label="Studio headquarters">
+        <div className="studio-scene" style={{ backgroundImage: 'url("' + assets('hero.jpg') + '")' }}>
+          <div className="hero-content">
+            <div className="hero-overline">
+              <span className="on-set" />
+              <span>Studio headquarters</span>
+            </div>
+            <h2>{state.studioName}</h2>
+            <div className="hero-place">
+              <MapPin size={14} /> Los Angeles, California <b>·</b> Est. 2025
+            </div>
+            <div className="hero-actions">
+              <button className="hero-new" onClick={() => navigate('/projects/new')}>
+                <Plus size={16} />
+                New project
+              </button>
+              <button className="hero-slate" onClick={() => navigate('/projects')}>
+                View slate
+                <ArrowRight size={15} />
+              </button>
+            </div>
           </div>
         </div>
+        <BannerProductions state={state} act={act} navigate={navigate} show={show} active={active} />
       </section>
       <div className="metrics">
         <Metric
@@ -132,31 +207,6 @@ export default function Studio({ state, navigate, show }: Props) {
           click={() => navigate('/awards')}
         />
       </div>
-      {active.length > 0 && (
-        <section className="panel production-strip">
-          <div className="panel-heading">
-            <h2>
-              <Clapperboard />
-              Active productions
-            </h2>
-            <LinkButton onClick={() => navigate('/projects')}>View slate</LinkButton>
-          </div>
-          {active.slice(0, 3).map((p) => (
-            <button className="production-row" key={p.id} onClick={() => navigate('/projects/' + p.id)}>
-              <Film size={17} />
-              <span>
-                <b>{p.title}</b>
-                <small>{p.phase}</small>
-              </span>
-              <div className="mini-bar">
-                <i style={{ width: projectProgress(p) + '%' }} />
-              </div>
-              <em>{projectProgress(p)}%</em>
-              <ChevronRight size={16} />
-            </button>
-          ))}
-        </section>
-      )}
       <div className="dashboard-grid">
         <section className="panel script-desk">
           <div className="panel-heading">
@@ -245,7 +295,9 @@ export default function Studio({ state, navigate, show }: Props) {
               </span>
               <span>
                 <b>{r.title}</b>
-                <small>{r.kind === 'Studio releases' ? state.studioName + ' · Theatrical opening' : r.detail}</small>
+                <small>
+                  {r.kind === 'Studio releases' ? state.studioName + ' · Theatrical opening' : r.detail}
+                </small>
               </span>
               <ChevronRight size={16} />
             </button>

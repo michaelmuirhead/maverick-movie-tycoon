@@ -337,7 +337,7 @@ export default function App() {
             </button>
           )}
           {page.key === 'studio' ? (
-            <Studio state={state} navigate={navigate} show={show} />
+            <Studio state={state} act={act} navigate={navigate} show={show} />
           ) : page.key === 'projects' ? (
             <Projects
               state={state}

@@ -2,7 +2,6 @@ import { useState } from 'react'
 import {
   ArrowLeft,
   CalendarDays,
-  Check,
   Clapperboard,
   Coins,
   FileText,
@@ -13,9 +12,10 @@ import {
   PenLine,
   Users,
 } from 'lucide-react'
-import { applyCommand, calendar, forecast, projectProgress, scripts } from '../sim/index'
+import { calendar, forecast, projectProgress, scripts } from '../sim/index'
 import type { Project } from '../sim/index'
 import { Dialog } from '../ui'
+import ProjectConfirmation from './ProjectConfirmation'
 import type { ProjectScreenProps } from './Projects'
 import { amount, Crumbs, Metric, Panel, Poster, Progress, scriptArt } from './project-ui'
 import {
@@ -52,7 +52,6 @@ export default function ProjectDetail({
   const requested = tabs.find((t) => t.label.toLowerCase() === path.at(-1)?.toLowerCase())
   const [tab, setTab] = useState<DetailTab>(requested?.label ?? 'Overview')
   const [confirmation, setConfirmation] = useState<Confirmation | null>(null)
-  const [error, setError] = useState('')
   const [renaming, setRenaming] = useState(false)
   const [newTitle, setNewTitle] = useState(p.title)
   const seedScript = scripts.find((s) => s.id === p.scriptId)
@@ -65,10 +64,7 @@ export default function ProjectDetail({
     act,
     openFinance,
     navigate,
-    confirm: (c: Confirmation) => {
-      setError('')
-      setConfirmation(c)
-    },
+    confirm: setConfirmation,
     select: setTab,
   }
   return (
@@ -184,44 +180,7 @@ export default function ProjectDetail({
         </button>
       </div>
       {confirmation && (
-        <Dialog title={confirmation.title} onClose={() => setConfirmation(null)}>
-          <div className="project-stack">
-            <p className="project-muted">{confirmation.description}</p>
-            {confirmation.cost && (
-              <div className="project-guide">
-                <Coins />
-                <strong>{confirmation.cost}</strong>
-              </div>
-            )}
-            {error && (
-              <p role="alert" className="project-guide">
-                {error}
-              </p>
-            )}
-            <div className="project-form-actions">
-              <button className="project-btn" onClick={() => setConfirmation(null)}>
-                Cancel
-              </button>
-              <button
-                className="project-btn primary"
-                onClick={() => {
-                  if (act(confirmation.command)) setConfirmation(null)
-                  else {
-                    const result = applyCommand(state, confirmation.command)
-                    setError(
-                      result.ok
-                        ? 'The studio could not save the change. Close this dialog to review its status.'
-                        : result.message,
-                    )
-                  }
-                }}
-              >
-                <Check size={16} />
-                {confirmation.button}
-              </button>
-            </div>
-          </div>
-        </Dialog>
+        <ProjectConfirmation state={state} act={act} confirmation={confirmation} close={() => setConfirmation(null)} />
       )}
       {renaming && (
         <Dialog title="Rename project" onClose={() => setRenaming(false)}>

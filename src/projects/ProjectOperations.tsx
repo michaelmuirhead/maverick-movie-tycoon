@@ -141,7 +141,7 @@ function greenlight({ project: p, confirm }: OperationsProps) {
   })
 }
 
-export function NextStep(props: OperationsProps) {
+export function projectNextStep(props: OperationsProps) {
   const { state, project: p, select, act, openFinance, navigate } = props
   const devOccupied = state.projects.find(
     (other) =>
@@ -238,6 +238,11 @@ export function NextStep(props: OperationsProps) {
     action = 'Open studio finance'
     run = openFinance
   }
+  return { title, help, action, run }
+}
+
+export function NextStep(props: OperationsProps) {
+  const { title, help, action, run } = projectNextStep(props)
   return (
     <div className="project-call">
       <div>
